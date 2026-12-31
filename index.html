@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Open in Obsidian</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5d5d3,#2b2b29);--card:light-dark(#e3e3e3,#3a3a38);--ink:light-dark(#51473e,#d8d8d6);--line:light-dark(#8c8c8a,#686864)}
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;box-sizing:border-box;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,system-ui,sans-serif;text-align:center}
+p{margin:0;max-width:34ch;overflow-wrap:anywhere}
+a{padding:14px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<p id="msg">This page opens Obsidian notes. There is no note in this link.</p>
+<a id="go" hidden>Open in Obsidian</a>
+<script>
+// The note's link travels after the "#". Browsers never send that part to the server.
+(function () {
+  var link = '';
+  try { link = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  if (!/^obsidian:\/\//i.test(link)) return;
+  document.getElementById('msg').textContent = 'Opening Obsidian…';
+  var go = document.getElementById('go');
+  go.href = link;
+  go.hidden = false;
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  addEventListener('load', function () { setTimeout(function () { location.href = link; }, 50); });
+})();
+</script>
+</body>
+</html>
